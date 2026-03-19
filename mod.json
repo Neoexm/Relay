@@ -1,0 +1,146 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "maimaidxer.relay",
+	"name": "Relay",
+	"version": "v1.0.0",
+	"developer": "maimaidxer",
+	"description": "Sends live level, run and icon info to your streaming or recording app.",
+	"settings": {
+		"server": {
+			"type": "title",
+			"name": "Server"
+		},
+		"server-enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"description": "Runs a local server with everything as json, plus a websocket and an event stream that update live. Works with browser sources and bots.",
+			"default": true
+		},
+		"port": {
+			"type": "int",
+			"name": "Port",
+			"default": 7575,
+			"min": 1024,
+			"max": 65535,
+			"control": {
+				"arrows": false,
+				"slider": false
+			},
+			"enable-if": "server-enabled"
+		},
+		"allow-lan": {
+			"type": "bool",
+			"name": "Allow LAN",
+			"description": "Lets other devices on your network connect, for example a second pc that does the streaming.",
+			"default": false,
+			"enable-if": "server-enabled"
+		},
+		"open-server": {
+			"type": "button",
+			"name": "Server Page",
+			"description": "Opens the server in your browser, it lists every address you can use.",
+			"buttons": {
+				"open": "Open"
+			},
+			"enable-if": "server-enabled"
+		},
+		"files": {
+			"type": "title",
+			"name": "Files"
+		},
+		"files-enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"description": "Writes every value to its own text file, for text sources that read from a file.",
+			"default": false
+		},
+		"files-folder": {
+			"type": "folder",
+			"name": "Folder",
+			"default": "{mod_save_dir}/output",
+			"enable-if": "files-enabled"
+		},
+		"files-icons": {
+			"type": "bool",
+			"name": "Icon Images",
+			"description": "Also saves your icons as png files.",
+			"default": true,
+			"enable-if": "files-enabled"
+		},
+		"open-folder": {
+			"type": "button",
+			"name": "Folder",
+			"buttons": {
+				"open": "Open"
+			},
+			"enable-if": "files-enabled"
+		},
+		"data": {
+			"type": "title",
+			"name": "Data"
+		},
+		"update-rate": {
+			"type": "int",
+			"name": "Updates Per Second",
+			"description": "How often values update while you're in a level.",
+			"default": 30,
+			"min": 1,
+			"max": 60
+		},
+		"percent-decimals": {
+			"type": "int",
+			"name": "Percent Decimals",
+			"default": 0,
+			"min": 0,
+			"max": 3,
+			"control": {
+				"slider": false
+			}
+		},
+		"icon-size": {
+			"type": "int",
+			"name": "Icon Size",
+			"description": "Size of the icon images in pixels.",
+			"default": 256,
+			"min": 32,
+			"max": 512,
+			"control": {
+				"arrow-step": 32,
+				"slider": false
+			}
+		},
+		"best-runs": {
+			"type": "int",
+			"name": "Best Runs",
+			"description": "How many of your best runs to list for each level.",
+			"default": 5,
+			"min": 1,
+			"max": 20,
+			"control": {
+				"slider": false
+			}
+		},
+		"recent-runs": {
+			"type": "int",
+			"name": "Recent Runs",
+			"description": "How many of your latest runs to list.",
+			"default": 5,
+			"min": 1,
+			"max": 20,
+			"control": {
+				"slider": false
+			}
+		},
+		"reset-session": {
+			"type": "button",
+			"name": "Session",
+			"description": "Clears the session attempts, deaths, best and recent runs.",
+			"buttons": {
+				"reset": "Reset"
+			}
+		}
+	}
+}
