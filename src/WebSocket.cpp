@@ -94,6 +94,7 @@ namespace relay::ws {
         if (length > maxPayload) return ReadResult::Invalid;
         // pings, pongs and closes cant be split up or go over 125 bytes
         if (control && (!(byteAt(0) & 0x80) || length > 125)) return ReadResult::Invalid;
+        if (opcode == 0x8 && length == 1) return ReadResult::Invalid;
         if (buffer.size() < offset + 4 + length) return ReadResult::Incomplete;
 
         std::array<uint8_t, 4> mask = {byteAt(offset), byteAt(offset + 1), byteAt(offset + 2), byteAt(offset + 3)};
