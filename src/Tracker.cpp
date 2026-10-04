@@ -76,6 +76,7 @@ namespace relay {
         };
         m_hitThisTick = false;
         m_hitLastTick = false;
+        m_noclipOn = false;
         this->session(layer->m_level).attempts++;
 
         auto& feed = Feed::get();
