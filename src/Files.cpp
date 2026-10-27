@@ -100,7 +100,7 @@ namespace relay {
                 std::map<std::string, std::string> failed;
                 if (auto created = file::createDirectoryAll(folder); !created) {
                     log::warn("couldn't create {}: {}", folder.string(), created.unwrapErr().toString());
-                    return failed;
+                    return std::move(texts);
                 }
 
                 for (auto const& [name, text] : texts) {
