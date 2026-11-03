@@ -5,6 +5,8 @@
 #include <Geode/utils/file.hpp>
 #include <arc/time/Interval.hpp>
 
+#include <utility>
+
 using namespace geode::prelude;
 
 namespace relay {
@@ -96,17 +98,20 @@ namespace relay {
                 texts["state.json"] = Feed::get().state().dump();
             }
 
-            auto failed = co_await async::runtime().spawnBlocking<std::map<std::string, std::string>>([folder, texts = std::move(texts), images = std::move(images)] {
-                std::map<std::string, std::string> failed;
+            using Failed = std::pair<std::map<std::string, std::string>, std::map<std::string, Image>>;
+            auto failed = co_await async::runtime().spawnBlocking<Failed>([folder, texts = std::move(texts), images = std::move(images)] {
+                Failed failed;
                 if (auto created = file::createDirectoryAll(folder); !created) {
                     log::warn("couldn't create {}: {}", folder.string(), created.unwrapErr().toString());
-                    return std::move(texts);
+                    failed.first = std::move(texts);
+                    failed.second = std::move(images);
+                    return failed;
                 }
 
                 for (auto const& [name, text] : texts) {
                     // fails now and then while obs has the file open
                     if (!file::writeStringSafe(folder / name, text)) {
-                        failed.emplace(name, text);
+                        failed.first.emplace(name, text);
                     }
                 }
                 for (auto const& [name, image] : images) {
@@ -117,10 +122,13 @@ namespace relay {
                 return failed;
             });
 
-            if (!failed.empty()) {
+            if (!failed.first.empty() || !failed.second.empty()) {
                 std::lock_guard lock(m_mutex);
-                for (auto& [name, text] : failed) {
+                for (auto& [name, text] : failed.first) {
                     m_texts.try_emplace(name, std::move(text));
+                }
+                for (auto& [name, image] : failed.second) {
+                    m_images.try_emplace(name, std::move(image));
                 }
             }
         }
