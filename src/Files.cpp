@@ -117,6 +117,7 @@ namespace relay {
                 for (auto const& [name, image] : images) {
                     if (image && !file::writeBinarySafe(folder / name, *image)) {
                         log::warn("couldn't write {}", name);
+                        failed.second.emplace(name, image);
                     }
                 }
                 return failed;
