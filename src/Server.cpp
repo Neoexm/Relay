@@ -48,6 +48,7 @@ namespace relay {
 
                 auto end = buffer.find("\r\n\r\n");
                 if (end != std::string::npos) {
+                    if (end + 4 > maxHeadSize) co_return std::nullopt;
                     co_return Head{buffer.substr(0, end + 4), buffer.substr(end + 4)};
                 }
             }
