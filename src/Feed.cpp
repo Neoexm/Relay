@@ -100,14 +100,15 @@ namespace relay {
         }
         m_flat = std::move(flat);
 
+        {
+            std::lock_guard lock(m_mutex);
+            m_state = std::move(state);
+            if (changes.size() > 0) {
+                this->broadcast("update", changes.dump(matjson::NO_INDENTATION));
+            }
+        }
         if (changes.size() > 0) {
             Files::get().write(changes);
-        }
-
-        std::lock_guard lock(m_mutex);
-        m_state = std::move(state);
-        if (changes.size() > 0) {
-            this->broadcast("update", changes.dump(matjson::NO_INDENTATION));
         }
     }
 
