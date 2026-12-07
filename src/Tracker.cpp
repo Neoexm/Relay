@@ -74,6 +74,7 @@ namespace relay {
             .practice = layer->m_isPracticeMode,
             .over = false,
         };
+        m_presses.clear();
         m_hitThisTick = false;
         m_hitLastTick = false;
         m_noclipOn = false;
