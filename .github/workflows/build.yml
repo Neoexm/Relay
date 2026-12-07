@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: given
+          target: Win64
+          build-config: RelWithDebInfo
+          use-lto: false
+      - uses: actions/upload-artifact@v7
+        with:
+          name: relay-win64
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
